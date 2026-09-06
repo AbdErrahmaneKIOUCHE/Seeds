@@ -1,0 +1,8 @@
+{
+  "detail": "exact optimal transport is solved once per graph pair; the pair count exceeds the wall-clock budget of this study. The cost is measured directly on prefixes of this dataset instead.",
+  "limit_pairs": 1000000,
+  "n_graphs": 5000,
+  "n_pairs": 12497500,
+  "reason": "infeasible_pair_count",
+  "status": "not_run"
+}

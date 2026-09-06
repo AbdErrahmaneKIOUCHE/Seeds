@@ -1,0 +1,34 @@
+{
+  "average_ranks": {
+    "GS": 9.375,
+    "NH": 7.5,
+    "SP": 7.0,
+    "VH": 11.3125,
+    "WL-1": 5.625,
+    "WL-3": 4.0,
+    "WL-5": 4.125,
+    "attr_mean": 5.5625,
+    "degree_hist": 9.0625,
+    "heads": 6.0,
+    "majority": 12.6875,
+    "seeds": 1.75,
+    "size_features": 7.0
+  },
+  "datasets": [
+    "AIDS",
+    "COLLAB",
+    "ENZYMES",
+    "IMDB-BINARY",
+    "IMDB-MULTI",
+    "MSRC_21C",
+    "MUTAG",
+    "PROTEINS_full"
+  ],
+  "friedman_p": 4.0501063377750996e-08,
+  "friedman_statistic": 58.604267033723346,
+  "iman_davenport_F": 10.969964664310963,
+  "iman_davenport_p": 8.915090887740007e-13,
+  "n_datasets": 8,
+  "n_methods": 13,
+  "power_caveat": "with only 8 datasets the Friedman test and any post-hoc procedure have low power; average ranks are reported descriptively"
+}

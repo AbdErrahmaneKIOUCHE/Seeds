@@ -1,0 +1,252 @@
+{
+  "environment": {
+    "cpu_count": 2,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "platform": "Linux-6.18.5-fc-v20-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.11.15",
+    "total_ram_gb": 8.41,
+    "version_grakel": "0.1.8",
+    "version_networkx": "3.6.1",
+    "version_numpy": "2.4.4",
+    "version_ot": "0.9.7.post1",
+    "version_scipy": "1.17.1",
+    "version_sklearn": "1.8.0",
+    "version_torch": "2.13.0+cu130",
+    "version_torch_geometric": "2.8.0.post1"
+  },
+  "extra": {
+    "compute_budget": {
+      "c_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "fm_prototypes": [
+        32
+      ],
+      "heads_r": [
+        3
+      ],
+      "max_repeats": 1,
+      "reason": "dataset has more than 1000 graphs; outer repeats reduced to 1 and the grid trimmed so that the run fits the 2-core compute budget",
+      "reduced": true
+    }
+  },
+  "folds": [
+    {
+      "accuracy": 0.975,
+      "balanced_accuracy": 0.95625,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9744444444444446
+      },
+      "fit_seconds": 0.05985108200002287,
+      "fold": 0,
+      "macro_f1": 0.9605662683859774,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.003825451000011526,
+      "repeat": 0,
+      "roc_auc": 0.9842187499999999
+    },
+    {
+      "accuracy": 0.985,
+      "balanced_accuracy": 0.9625,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9788888888888888
+      },
+      "fit_seconds": 0.04836606800017762,
+      "fold": 1,
+      "macro_f1": 0.9758755176711833,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.003793680998569471,
+      "repeat": 0,
+      "roc_auc": 0.9775
+    },
+    {
+      "accuracy": 0.985,
+      "balanced_accuracy": 0.971875,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9772222222222222
+      },
+      "fit_seconds": 0.04911034799988556,
+      "fold": 2,
+      "macro_f1": 0.9763397610315865,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.00761251599942625,
+      "repeat": 0,
+      "roc_auc": 0.9974999999999999
+    },
+    {
+      "accuracy": 0.975,
+      "balanced_accuracy": 0.95625,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.975
+      },
+      "fit_seconds": 0.05295579100129544,
+      "fold": 3,
+      "macro_f1": 0.9605662683859774,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.0036601800002245,
+      "repeat": 0,
+      "roc_auc": 0.9812500000000001
+    },
+    {
+      "accuracy": 0.985,
+      "balanced_accuracy": 0.971875,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9783333333333333
+      },
+      "fit_seconds": 0.0525054089994228,
+      "fold": 4,
+      "macro_f1": 0.9763397610315865,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.0037581819997285493,
+      "repeat": 0,
+      "roc_auc": 0.9990625000000001
+    },
+    {
+      "accuracy": 0.99,
+      "balanced_accuracy": 0.984375,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9744444444444443
+      },
+      "fit_seconds": 0.05063406900080736,
+      "fold": 5,
+      "macro_f1": 0.984375,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.0036617750010918826,
+      "repeat": 0,
+      "roc_auc": 0.97828125
+    },
+    {
+      "accuracy": 0.98,
+      "balanced_accuracy": 0.9593750000000001,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9772222222222222
+      },
+      "fit_seconds": 0.051793822000036016,
+      "fold": 6,
+      "macro_f1": 0.9681477942347507,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.008022504998734803,
+      "repeat": 0,
+      "roc_auc": 0.9853125
+    },
+    {
+      "accuracy": 0.97,
+      "balanced_accuracy": 0.9437500000000001,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9788888888888888
+      },
+      "fit_seconds": 0.05872108199946524,
+      "fold": 7,
+      "macro_f1": 0.9522216913521262,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.016045950000261655,
+      "repeat": 0,
+      "roc_auc": 0.9793749999999999
+    },
+    {
+      "accuracy": 0.95,
+      "balanced_accuracy": 0.903125,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9788888888888889
+      },
+      "fit_seconds": 0.048030934000053094,
+      "fold": 8,
+      "macro_f1": 0.9187784275503574,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.007617094999659457,
+      "repeat": 0,
+      "roc_auc": 0.9907812500000001
+    },
+    {
+      "accuracy": 0.985,
+      "balanced_accuracy": 0.971875,
+      "chosen": {
+        "C": 10.0,
+        "config": "WL-3",
+        "correction": "none",
+        "inner_score": 0.9761111111111112
+      },
+      "fit_seconds": 0.04991894200065872,
+      "fold": 9,
+      "macro_f1": 0.9763397610315865,
+      "n_test": 200,
+      "n_train": 1800,
+      "predict_seconds": 0.0034712929991655983,
+      "repeat": 0,
+      "roc_auc": 0.990625
+    }
+  ],
+  "info": {},
+  "psd": {
+    "WL-3": {
+      "condition_number": 12466753.536422921,
+      "frac_negative": 0.0,
+      "max_eigenvalue": 1064.0639386670691,
+      "min_eigenvalue": -5.1497996973710345e-15,
+      "n": 2000,
+      "n_negative": 0,
+      "negative_mass_ratio": 0.0,
+      "psd_within_tolerance": true,
+      "rank_numeric": 1849,
+      "symmetry_error": 0.0,
+      "tolerance": 1.0640639386670692e-05
+    }
+  },
+  "summary": {
+    "accuracy_mean": 0.978,
+    "accuracy_std": 0.011595018087284067,
+    "balanced_accuracy_mean": 0.9581250000000001,
+    "dataset": "AIDS",
+    "fit_seconds_mean": 0.05218875470018247,
+    "kernel_seconds": 1.865099875431042e-05,
+    "macro_f1_mean": 0.964955025067513,
+    "method": "WL-3",
+    "n_folds": 10,
+    "peak_rss_mb": 0.0,
+    "predict_seconds_mean": 0.00614686279968737,
+    "roc_auc_mean": 0.986390625,
+    "status": "ok",
+    "version": "original"
+  }
+}

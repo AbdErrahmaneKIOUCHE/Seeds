@@ -1,0 +1,76 @@
+{
+  "vertex_scaling": [
+    {
+      "n_vertices": 50,
+      "n_graphs": 20,
+      "with_vn_ms_per_graph": 36.436203750008644,
+      "without_vn_ms_per_graph": 13.30925729998853,
+      "vn_share": 0.6347243694402336
+    },
+    {
+      "n_vertices": 100,
+      "n_graphs": 20,
+      "with_vn_ms_per_graph": 61.266976349998004,
+      "without_vn_ms_per_graph": 26.40144805000091,
+      "vn_share": 0.5690753873803376
+    },
+    {
+      "n_vertices": 200,
+      "n_graphs": 20,
+      "with_vn_ms_per_graph": 113.28505010001209,
+      "without_vn_ms_per_graph": 47.91270619998613,
+      "vn_share": 0.57706064341511
+    },
+    {
+      "n_vertices": 400,
+      "n_graphs": 20,
+      "with_vn_ms_per_graph": 213.22283114996026,
+      "without_vn_ms_per_graph": 106.83652724997046,
+      "vn_share": 0.4989442421631105
+    },
+    {
+      "n_vertices": 800,
+      "n_graphs": 20,
+      "with_vn_ms_per_graph": 495.9922889999689,
+      "without_vn_ms_per_graph": 236.61033380003573,
+      "vn_share": 0.5229556203845529
+    }
+  ],
+  "peak_memory": {
+    "MUTAG": {
+      "n_graphs": 188,
+      "peak_rss_mb": 82.71875,
+      "peak_rss_increase_mb": 0.0,
+      "descriptor_mb": 0.3499755859375,
+      "seconds": 4.513555016999817
+    },
+    "ENZYMES": {
+      "n_graphs": 600,
+      "peak_rss_mb": 84.84375,
+      "peak_rss_increase_mb": 0.0,
+      "descriptor_mb": 1.336669921875,
+      "seconds": 7.807216447999963
+    },
+    "MSRC_21C": {
+      "n_graphs": 209,
+      "peak_rss_mb": 84.84375,
+      "peak_rss_increase_mb": 0.0,
+      "descriptor_mb": 0.465606689453125,
+      "seconds": 3.5499022000003606
+    },
+    "PROTEINS_full": {
+      "n_graphs": 1113,
+      "peak_rss_mb": 102.96875,
+      "peak_rss_increase_mb": 5.875,
+      "descriptor_mb": 3.60040283203125,
+      "seconds": 16.441371769999932
+    },
+    "AIDS": {
+      "n_graphs": 2000,
+      "peak_rss_mb": 110.78515625,
+      "peak_rss_increase_mb": 1.31640625,
+      "descriptor_mb": 9.674072265625,
+      "seconds": 27.339720852000028
+    }
+  }
+}

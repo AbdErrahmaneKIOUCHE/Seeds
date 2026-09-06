@@ -1,0 +1,74 @@
+{
+  "invariance": {
+    "MUTAG": {
+      "default": 2.6291900494707096e-16,
+      "tight_budget": 2.3338646554715676e-16
+    },
+    "ENZYMES": {
+      "default": 5.232415200568783e-16,
+      "tight_budget": 2.9435350215364416e-16
+    },
+    "MSRC_21C": {
+      "default": 1.9388043076742644e-15,
+      "tight_budget": 2.400649764300428e-15
+    }
+  },
+  "psd": {
+    "n_gram_matrices": 36,
+    "min_eigenvalue_overall": -1.2913383271578028e-14,
+    "max_of_minimum_eigenvalues": 0.02275670594206271
+  },
+  "cost": {
+    "MUTAG": {
+      "ms_per_graph": 16.96697681915039,
+      "n_graphs": 188,
+      "feature_dim": 244,
+      "effective_radius_counts": {
+        "1": 888,
+        "2": 888
+      }
+    },
+    "ENZYMES": {
+      "ms_per_graph": 9.108667073332981,
+      "n_graphs": 600,
+      "feature_dim": 292,
+      "effective_radius_counts": {
+        "1": 1747,
+        "2": 1747
+      }
+    },
+    "MSRC_21C": {
+      "ms_per_graph": 11.773472889952803,
+      "n_graphs": 209,
+      "feature_dim": 292,
+      "effective_radius_counts": {
+        "1": 1991,
+        "2": 1991
+      }
+    }
+  },
+  "cost_comparison": {
+    "dataset": "ENZYMES",
+    "rows": [
+      {
+        "n_graphs": 100,
+        "seeds_seconds": 0.8207686639998428,
+        "wwl_seconds": 2.6816231900002094,
+        "ratio": 3.2672095166643973
+      },
+      {
+        "n_graphs": 200,
+        "seeds_seconds": 1.6319348099996205,
+        "wwl_seconds": 10.971554755000398,
+        "ratio": 6.723034944639087
+      },
+      {
+        "n_graphs": 400,
+        "seeds_seconds": 3.44159142099943,
+        "wwl_seconds": 45.03302793199964,
+        "ratio": 13.084943104292769
+      }
+    ],
+    "note": "one kernel matrix from scratch, same process, same graphs; SEEDS builds one descriptor per graph, WWL solves one exact optimal-transport problem per graph pair"
+  }
+}

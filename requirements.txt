@@ -1,0 +1,21 @@
+# Core. The published results were produced with the versions recorded in
+# results/raw/*.json under "environment", which is the authoritative record.
+numpy>=1.26,<3
+scipy>=1.11
+scikit-learn>=1.4
+pandas>=2.0
+networkx>=3.0
+matplotlib>=3.7
+POT>=0.9
+PyYAML>=6.0
+psutil>=5.9
+pytest>=7.4
+
+# Neural baselines (optional; a CUDA GPU is strongly recommended).
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   pip install torch_geometric
+
+# GraKeL is installed into a SEPARATE virtualenv: its compiled extension targets
+# NumPy 1.x while this environment uses NumPy 2.x. See README, "Classical
+# kernel baselines". scripts/run_grakel_baselines.py is executed with that
+# interpreter as a subprocess.

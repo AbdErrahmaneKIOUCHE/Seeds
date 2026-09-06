@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+title: "SEEDS: entropy-stratified explicit feature maps for attributed graph classification"
+message: "If you use this software, please cite the accompanying paper."
+type: software
+version: 1.0.0
+license: MIT
+# Add every co-author of the paper here, in the same order, before release.
+authors:
+  - family-names: Kiouche
+    given-names: "Abd Errahmane"
+abstract: >-
+  Reference implementation and result pipeline for SEEDS, an explicit feature
+  map for attributed graphs. A graph is represented by pooling its vertex
+  attributes inside strata defined by a local entropy profile, instead of by a
+  single score-weighted aggregate. The representation uses canonical
+  multi-scale neighbourhoods with an invariance-preserving budget, entropy
+  channels combining the von Neumann, closed-form Renyi-2 and degree
+  entropies, and quantile stratification. The induced kernel is positive
+  semidefinite by construction and the descriptor is computed once per graph.
+  The repository contains the implementation, the experiment driver, the raw
+  per-fold results, and the scripts that regenerate every table in the paper.
+keywords:
+  - graph kernels
+  - attributed graph classification
+  - von Neumann entropy
+  - positive semidefinite kernels
+  - permutation invariance
+  - reproducibility
+references:
+  - type: article
+    title: "A fast hybrid entropy-attribute diversity sampling based graph kernel"
+    authors:
+      - family-names: Kiouche
+        given-names: "Abd Errahmane"
+      - family-names: Seba
+        given-names: Hamida
+      - family-names: Ourdjini
+        given-names: Aymen
+    journal: "Pattern Recognition Letters"
+    volume: 191
+    start: 89
+    end: 95
+    year: 2025
+    doi: 10.1016/j.patrec.2025.02.031

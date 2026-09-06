@@ -1,0 +1,10 @@
+{
+  "status": "not_completed",
+  "dataset": "REDDIT-BINARY",
+  "version": "clean",
+  "method": "heads",
+  "reason": "exceeded_wall_clock_budget",
+  "elapsed_seconds_at_stop": 7050,
+  "detail": "The weighted-aggregate reference did not complete its diversity-driven sampling stage within two hours on the two-core machine used for this study and was stopped. This dataset is part of the scalability study only; every head-to-head claim against the reference method in this paper concerns the seven main benchmarks, on all of which both methods completed.",
+  "machine": "2 cores, 7 GB RAM"
+}

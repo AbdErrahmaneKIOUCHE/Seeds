@@ -1,0 +1,56 @@
+{
+  "GS": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 64.6179326709971,
+    "status": "ok"
+  },
+  "NH": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 318.76198117400054,
+    "status": "ok"
+  },
+  "NSPD": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 5.476862734998576,
+    "status": "failed"
+  },
+  "SP": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 3171.7259173700004,
+    "status": "ok"
+  },
+  "VH": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 4.925613889994565,
+    "status": "ok"
+  },
+  "WL-1": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 13.398338090992183,
+    "status": "ok"
+  },
+  "WL-3": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 15.303335352989961,
+    "status": "ok"
+  },
+  "WL-5": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 16.906213374008075,
+    "status": "ok"
+  },
+  "WL-OA-3": {
+    "memory_budget_gb": 64.0,
+    "returncode": 0,
+    "seconds": 2577.652877920991,
+    "status": "ok"
+  }
+}

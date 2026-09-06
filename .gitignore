@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-grakel/
+.pytest_cache/
+
+# Raw datasets: fetched by scripts/download_data.py, checksummed in
+# data/MANIFEST.json. Not committed (COLLAB alone is 84 MB).
+data/raw/
+
+# Derived artefacts, all regenerable from results/raw/.
+results/cache/
+logs/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc

@@ -1,0 +1,114 @@
+{
+  "REDDIT-BINARY": {
+    "version": "clean",
+    "n_graphs": 1998,
+    "mean_nodes": 430.03503503503504,
+    "mean_edges": 498.24174174174175,
+    "backoff": {
+      "n_vertices": 66132,
+      "radii": [
+        1,
+        2
+      ],
+      "fraction_backed_off_per_radius": [
+        0.0,
+        0.5153178491501845
+      ],
+      "fraction_any_backoff": 0.5153178491501845,
+      "effective_radius_counts": {
+        "1": 100211,
+        "2": 32053
+      }
+    },
+    "invariance_relative_gram_change": 4.765693182104269e-16,
+    "min_eigenvalue": 0.004940649598908241,
+    "descriptor": {
+      "n_graphs_timed": 120,
+      "mean_nodes_timed": 453.95,
+      "mean_edges_timed": 519.5,
+      "seconds_total": 59.10754992799775,
+      "ms_per_graph": 492.5629160666479,
+      "feature_dim": 412,
+      "descriptor_mb": 0.377197265625,
+      "estimated_full_dataset_minutes": 16.402345105019375,
+      "peak_rss_mb": 1080.08984375,
+      "peak_rss_increase_mb": 0.0
+    },
+    "cost_comparison": [
+      {
+        "n_graphs": 50,
+        "seeds_seconds": 10.197439481999027,
+        "wwl_seconds": 26.255254075000266,
+        "ratio": 2.57469084482896
+      },
+      {
+        "n_graphs": 100,
+        "seeds_seconds": 27.006939243998204,
+        "wwl_seconds": 141.32589082699997,
+        "ratio": 5.232947338095969
+      },
+      {
+        "n_graphs": 200,
+        "seeds_seconds": 41.2463948509976,
+        "wwl_seconds": 467.9134085090009,
+        "ratio": 11.344346825930744
+      }
+    ]
+  },
+  "COLLAB": {
+    "version": "original",
+    "n_graphs": 5000,
+    "mean_nodes": 74.4948,
+    "mean_edges": 2457.2158,
+    "backoff": {
+      "n_vertices": 11590,
+      "radii": [
+        1,
+        2
+      ],
+      "fraction_backed_off_per_radius": [
+        0.0,
+        0.7020707506471096
+      ],
+      "fraction_any_backoff": 0.7020707506471096,
+      "effective_radius_counts": {
+        "1": 19727,
+        "2": 3453
+      }
+    },
+    "invariance_relative_gram_change": 3.432887127135461e-15,
+    "min_eigenvalue": -1.4077423760291906e-15,
+    "descriptor": {
+      "n_graphs_timed": 120,
+      "mean_nodes_timed": 71.5,
+      "mean_edges_timed": 2254.775,
+      "seconds_total": 21.71210225300092,
+      "ms_per_graph": 180.93418544167434,
+      "feature_dim": 412,
+      "descriptor_mb": 0.377197265625,
+      "estimated_full_dataset_minutes": 15.077848786806195,
+      "peak_rss_mb": 1295.56640625,
+      "peak_rss_increase_mb": 0.0
+    },
+    "cost_comparison": [
+      {
+        "n_graphs": 50,
+        "seeds_seconds": 15.250271750999673,
+        "wwl_seconds": 1.4007209619994683,
+        "ratio": 0.09184891816158289
+      },
+      {
+        "n_graphs": 100,
+        "seeds_seconds": 16.94375814000159,
+        "wwl_seconds": 4.011288865000097,
+        "ratio": 0.23674139065583474
+      },
+      {
+        "n_graphs": 200,
+        "seeds_seconds": 43.79377100700003,
+        "wwl_seconds": 18.720860475001246,
+        "ratio": 0.4274776993287216
+      }
+    ]
+  }
+}

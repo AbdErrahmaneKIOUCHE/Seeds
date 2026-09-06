@@ -1,0 +1,293 @@
+{
+  "environment": {
+    "cpu_count": 16,
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "processor": "x86_64",
+    "python": "3.10.12",
+    "total_ram_gb": 84.34,
+    "version_grakel": "absent",
+    "version_networkx": "3.4.2",
+    "version_numpy": "2.2.6",
+    "version_ot": "0.9.7.post1",
+    "version_scipy": "1.15.3",
+    "version_sklearn": "1.7.2",
+    "version_torch": "2.6.0+cu124",
+    "version_torch_geometric": "2.8.0.post1"
+  },
+  "extra": {
+    "compute_budget": {
+      "c_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "fm_prototypes": [
+        32
+      ],
+      "heads_r": [
+        3
+      ],
+      "max_repeats": 1,
+      "n_vertices": 859210,
+      "reason": "dataset has more than 1000 graphs; outer repeats reduced to 1 and the grid trimmed so that the run fits the 2-core compute budget dataset has more than 200000 vertices in total; the SEEDS radius grid is reduced to a single set because the descriptor cost is per vertex.",
+      "reduced": true,
+      "seeds_radii": [
+        [
+          1,
+          2
+        ]
+      ],
+      "seeds_subsets": 3
+    }
+  },
+  "folds": [
+    {
+      "accuracy": 0.765,
+      "balanced_accuracy": 0.765,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.0429217835637223,
+        "inner_score": 0.765834107087589
+      },
+      "fit_seconds": 0.017837104998761788,
+      "fold": 0,
+      "macro_f1": 0.7648530331457161,
+      "n_test": 200,
+      "n_train": 1798,
+      "predict_seconds": 0.0021569770033238456,
+      "repeat": 0,
+      "roc_auc": 0.8634999999999999
+    },
+    {
+      "accuracy": 0.76,
+      "balanced_accuracy": 0.76,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.04405740258912261,
+        "inner_score": 0.7591782729805013
+      },
+      "fit_seconds": 0.020471912997891195,
+      "fold": 1,
+      "macro_f1": 0.7593984962406015,
+      "n_test": 200,
+      "n_train": 1798,
+      "predict_seconds": 0.0021616059966618195,
+      "repeat": 0,
+      "roc_auc": 0.8501000000000001
+    },
+    {
+      "accuracy": 0.79,
+      "balanced_accuracy": 0.79,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.04315375108771549,
+        "inner_score": 0.7602909316001238
+      },
+      "fit_seconds": 0.018224907005787827,
+      "fold": 2,
+      "macro_f1": 0.788647342995169,
+      "n_test": 200,
+      "n_train": 1798,
+      "predict_seconds": 0.002343795000342652,
+      "repeat": 0,
+      "roc_auc": 0.8517999999999999
+    },
+    {
+      "accuracy": 0.77,
+      "balanced_accuracy": 0.77,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.04328371022875108,
+        "inner_score": 0.759729186010523
+      },
+      "fit_seconds": 0.01758475400856696,
+      "fold": 3,
+      "macro_f1": 0.7696314102564102,
+      "n_test": 200,
+      "n_train": 1798,
+      "predict_seconds": 0.002216111999587156,
+      "repeat": 0,
+      "roc_auc": 0.8423
+    },
+    {
+      "accuracy": 0.715,
+      "balanced_accuracy": 0.7150000000000001,
+      "chosen": {
+        "C": 10.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.042678931324463036,
+        "inner_score": 0.7730718043949242
+      },
+      "fit_seconds": 0.026440014989930205,
+      "fold": 4,
+      "macro_f1": 0.7124044501627185,
+      "n_test": 200,
+      "n_train": 1798,
+      "predict_seconds": 0.0022622489923378453,
+      "repeat": 0,
+      "roc_auc": 0.8130000000000001
+    },
+    {
+      "accuracy": 0.735,
+      "balanced_accuracy": 0.735,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.04302728989379315,
+        "inner_score": 0.7686320024760136
+      },
+      "fit_seconds": 0.01960568300273735,
+      "fold": 5,
+      "macro_f1": 0.7348342714196372,
+      "n_test": 200,
+      "n_train": 1798,
+      "predict_seconds": 0.0023707440122962,
+      "repeat": 0,
+      "roc_auc": 0.8251
+    },
+    {
+      "accuracy": 0.73,
+      "balanced_accuracy": 0.73,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.04325023968926101,
+        "inner_score": 0.7647415660786134
+      },
+      "fit_seconds": 0.017630828995606862,
+      "fold": 6,
+      "macro_f1": 0.73,
+      "n_test": 200,
+      "n_train": 1798,
+      "predict_seconds": 0.0028239779931027442,
+      "repeat": 0,
+      "roc_auc": 0.8491
+    },
+    {
+      "accuracy": 0.81,
+      "balanced_accuracy": 0.81,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.044042165824838705,
+        "inner_score": 0.7552677189724543
+      },
+      "fit_seconds": 0.018089083998347633,
+      "fold": 7,
+      "macro_f1": 0.81,
+      "n_test": 200,
+      "n_train": 1798,
+      "predict_seconds": 0.0022977140033617616,
+      "repeat": 0,
+      "roc_auc": 0.8819
+    },
+    {
+      "accuracy": 0.7487437185929648,
+      "balanced_accuracy": 0.7482828282828282,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.04264293499007331,
+        "inner_score": 0.7687805632930981
+      },
+      "fit_seconds": 0.01763351399858948,
+      "fold": 8,
+      "macro_f1": 0.7464322120285423,
+      "n_test": 199,
+      "n_train": 1799,
+      "predict_seconds": 0.0022806479973951355,
+      "repeat": 0,
+      "roc_auc": 0.8436363636363636
+    },
+    {
+      "accuracy": 0.8140703517587939,
+      "balanced_accuracy": 0.8137373737373738,
+      "chosen": {
+        "C": 1.0,
+        "config": "attr_mean-rbf",
+        "correction": "none",
+        "feature_dim": 31,
+        "gamma_used": 0.043105360886178806,
+        "inner_score": 0.7559857629216961
+      },
+      "fit_seconds": 0.01799042700440623,
+      "fold": 9,
+      "macro_f1": 0.8131455399061034,
+      "n_test": 199,
+      "n_train": 1799,
+      "predict_seconds": 0.0022310640051728114,
+      "repeat": 0,
+      "roc_auc": 0.8952525252525254
+    }
+  ],
+  "info": {},
+  "psd": {
+    "attr_mean-lin": {
+      "condition_number": 28.36289144382943,
+      "frac_negative": 0.0,
+      "max_eigenvalue": 418.6975864732293,
+      "min_eigenvalue": -2.1094738303297729e-13,
+      "n": 1998,
+      "n_negative": 0,
+      "negative_mass_ratio": 0.0,
+      "psd_within_tolerance": true,
+      "rank_numeric": 29,
+      "symmetry_error": 0.0,
+      "tolerance": 4.1869758647322934e-06
+    },
+    "attr_mean-rbf": {
+      "condition_number": 93292021.4586552,
+      "frac_negative": 0.0,
+      "max_eigenvalue": 872.7328513639568,
+      "min_eigenvalue": 8.436850603135163e-07,
+      "n": 1998,
+      "n_negative": 0,
+      "negative_mass_ratio": 0.0,
+      "psd_within_tolerance": true,
+      "rank_numeric": 1986,
+      "symmetry_error": 0.0,
+      "tolerance": 8.727328513639568e-06
+    }
+  },
+  "summary": {
+    "accuracy_mean": 0.7637814070351758,
+    "accuracy_std": 0.03330384765688545,
+    "balanced_accuracy_mean": 0.7637020202020202,
+    "dataset": "REDDIT-BINARY",
+    "fit_seconds_mean": 0.019150823100062553,
+    "kernel_seconds": 1.164388155011693,
+    "macro_f1_mean": 0.7629346756154898,
+    "method": "attr_mean",
+    "n_folds": 10,
+    "peak_rss_mb": 0.0,
+    "predict_seconds_mean": 0.002314488700358197,
+    "roc_auc_mean": 0.8515688888888888,
+    "status": "ok",
+    "version": "clean"
+  }
+}

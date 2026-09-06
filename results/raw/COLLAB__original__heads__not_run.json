@@ -1,0 +1,11 @@
+{
+  "status": "not_completed",
+  "dataset": "COLLAB",
+  "version": "original",
+  "method": "heads",
+  "reason": "out_of_memory",
+  "evidence": "kernel OOM killer, cgroup limit; anon-rss 6086788 kB at kill (dmesg: oom-kill constraint=CONSTRAINT_MEMCG, task=python)",
+  "memory_budget_gb": 7,
+  "detail": "The weighted-aggregate reference holds one embedding matrix per grid point and a dense Gram matrix over 5000 graphs; the combination exceeded the memory budget of the machine used for this study. Recorded as an implementation-and-budget result, not as a claim about the method.",
+  "machine": "2 cores, 7 GB RAM"
+}

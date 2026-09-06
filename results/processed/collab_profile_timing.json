@@ -1,0 +1,14 @@
+{
+  "dataset": "COLLAB",
+  "version": "original",
+  "n_graphs": 5000,
+  "total_seconds": 1205.8173504590013,
+  "ms_per_graph_mean": 241.15791721698406,
+  "ms_per_graph_median": 25.65861499897437,
+  "ms_per_graph_p95": 514.2127905501189,
+  "ms_per_graph_max": 5779.658772000403,
+  "share_of_time_in_slowest_5pct": 0.7975145840206668,
+  "corr_time_vs_edges": 0.9931140194865306,
+  "corr_time_vs_nodes": 0.8354771786622479,
+  "note": "single process, otherwise idle two-core machine"
+}
