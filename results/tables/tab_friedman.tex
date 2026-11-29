@@ -1,0 +1,29 @@
+\begin{table}[t]\centering\small
+\caption{Average rank over the 7 datasets on which every listed method was measured (21 methods, complete cases only; rank 1 is best, ties averaged). Friedman $\chi^2_F = 76.83$, Iman--Davenport $F_F = 7.30$ on $(20, 120)$ degrees of freedom, $p < 10^{-4}$. With this many datasets the test has little power, and a rank ordering is not a per-dataset guarantee; we report it because it is standard, not because it settles the comparison.}
+\label{tab:friedman}
+\begin{tabular}{lr}\toprule
+Method & Average rank \\\midrule
+\textbf{SEEDS} & 2.29 \\
+WWL & 5.93 \\
+WL-OA ($h{=}3$) & 6.00 \\
+WL ($h{=}3$) & 7.14 \\
+WL ($h{=}5$) & 7.29 \\
+Weighted aggregate (tuned grid) & 8.86 \\
+Mean node feature & 9.29 \\
+Shortest path & 9.79 \\
+GIN & 9.86 \\
+GraphSAGE & 10.00 \\
+WL ($h{=}1$) & 10.29 \\
+NSPD & 10.57 \\
+GCN & 10.57 \\
+GAT & 10.57 \\
+Neighbourhood hash & 11.14 \\
+Graph-size vector & 12.00 \\
+Graphlet sampling & 15.71 \\
+Degree histogram & 16.29 \\
+Vertex histogram & 17.43 \\
+Weighted aggregate (published setting) & 19.57 \\
+Majority class & 20.43 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\small
+\caption{Effect of cosine-normalising the node attributes. Both rows use the identical pipeline, grid and outer folds; they differ only in \texttt{normalize\_attrs}. A negative $\Delta$ means the normalisation costs accuracy.}
+\label{tab:cosnorm}
+\begin{tabular}{lrrrrrrr}\toprule
+Attribute scaling & MUTAG & ENZYMES & MSRC\_21C & PROTEINS\_full & AIDS & IMDB-BINARY & IMDB-MULTI \\\midrule
+Raw attributes (default) & 88.3 & 64.9 & 86.1 & 77.5 & 99.7 & 73.2 & 51.3 \\
+Cosine normalised & 88.3 & 59.9 & 86.1 & 78.5 & 99.7 & 73.2 & 51.3 \\\midrule
+$\Delta$ (normalised $-$ raw) & $+0.0$ & $-5.1$ & $+0.0$ & $+1.0$ & $+0.0$ & $+0.0$ & $+0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}

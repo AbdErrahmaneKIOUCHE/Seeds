@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small
+\caption{Descriptor time per graph as a function of the number of vertices, on Erd\H{o}s--R\'enyi graphs of constant average degree, with the von Neumann channel enabled and disabled. Doubling $n$ roughly doubles the time in both settings, as Proposition~\ref{prop:cost} predicts: the per-vertex work is bounded by the region cap and does not grow with $n$. The last column is the fraction of the time attributable to the eigendecomposition, which the closed-form R\'enyi-2 and degree channels avoid entirely.}
+\label{tab:scaling}
+\begin{tabular}{rrrr}\toprule
+$n$ & with vN (ms) & without vN (ms) & vN share \\\midrule
+50 & 36.4 & 13.3 & 63\% \\
+100 & 61.3 & 26.4 & 57\% \\
+200 & 113.3 & 47.9 & 58\% \\
+400 & 213.2 & 106.8 & 50\% \\
+800 & 496.0 & 236.6 & 52\% \\
+\bottomrule
+\end{tabular}
+\end{table}

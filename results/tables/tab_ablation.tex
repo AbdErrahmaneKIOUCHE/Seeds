@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Block ablation: accuracy (\%) when the representation is restricted to, or deprived of, one family of coordinates. The first row selects the block subset on inner-validation folds; the second uses the full library with no selection. Same folds, same configuration grid and same protocol throughout.}
+\label{tab:ablation}
+\begin{tabular}{lccccc}
+\toprule
+Variant & MUTAG & ENZYMES & MSRC\_21C & PROTEINS\_full & AIDS \\
+\midrule
+\textbf{SEEDS} (block subset selected) & 88.3\,\tiny$\pm$7.3 & 64.9\,\tiny$\pm$7.7 & 86.1\,\tiny$\pm$5.8 & 77.5\,\tiny$\pm$3.2 & 99.7\,\tiny$\pm$0.3 \\
+\quad full library, no selection & 88.5\,\tiny$\pm$6.5 & 66.3\,\tiny$\pm$6.5 & 86.5\,\tiny$\pm$6.9 & 77.3\,\tiny$\pm$3.2 & 99.7\,\tiny$\pm$0.3 \\
+\midrule
+\quad entropy profile only & 86.9\,\tiny$\pm$8.4 & 34.3\,\tiny$\pm$5.0 & 13.9\,\tiny$\pm$7.9 & 73.1\,\tiny$\pm$3.9 & 97.7\,\tiny$\pm$0.9 \\
+\quad entropy strata only & 86.2\,\tiny$\pm$7.5 & 53.1\,\tiny$\pm$5.5 & 85.5\,\tiny$\pm$7.4 & 74.9\,\tiny$\pm$3.9 & 96.6\,\tiny$\pm$1.1 \\
+\quad attribute composition only & 76.3\,\tiny$\pm$7.9 & 68.3\,\tiny$\pm$6.9 & 85.8\,\tiny$\pm$7.8 & 77.2\,\tiny$\pm$2.3 & 98.5\,\tiny$\pm$0.3 \\
+\quad weighted aggregate only & 84.9\,\tiny$\pm$7.7 & 64.3\,\tiny$\pm$5.8 & 84.0\,\tiny$\pm$8.3 & 77.5\,\tiny$\pm$2.4 & 97.5\,\tiny$\pm$0.7 \\
+\quad without entropy profile & 87.4\,\tiny$\pm$7.8 & 64.9\,\tiny$\pm$6.7 & 87.3\,\tiny$\pm$6.3 & 78.1\,\tiny$\pm$3.5 & 99.7\,\tiny$\pm$0.3 \\
+\quad without strata & 87.1\,\tiny$\pm$8.6 & 65.1\,\tiny$\pm$7.9 & 84.9\,\tiny$\pm$6.6 & 78.1\,\tiny$\pm$3.9 & 99.7\,\tiny$\pm$0.3 \\
+\quad without composition & 88.1\,\tiny$\pm$6.8 & 60.9\,\tiny$\pm$7.1 & 85.2\,\tiny$\pm$7.8 & 76.5\,\tiny$\pm$1.7 & 99.7\,\tiny$\pm$0.3 \\
+\quad without weighted aggregate & 89.6\,\tiny$\pm$6.4 & 64.1\,\tiny$\pm$6.1 & 86.6\,\tiny$\pm$7.6 & 78.1\,\tiny$\pm$2.6 & 99.6\,\tiny$\pm$0.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\small
+\caption{Wall-clock seconds to build one kernel matrix from scratch on the first $N$ graphs of ENZYMES, measured in the same process on the same machine with no cached descriptor or distance matrix. SEEDS builds one descriptor per graph and forms the Gram matrix by inner products; WWL solves one exact optimal-transport problem per pair of graphs. Doubling $N$ multiplies the SEEDS time by about two and the WWL time by about four, which is the difference between a linear and a quadratic number of graph-level operations.}
+\label{tab:cost}
+\begin{tabular}{rrrr}\toprule
+$N$ & SEEDS (s) & WWL (s) & ratio \\\midrule
+100 & 0.82 & 2.68 & $\times3.3$ \\
+200 & 1.63 & 10.97 & $\times6.7$ \\
+400 & 3.44 & 45.03 & $\times13.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}

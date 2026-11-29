@@ -1,0 +1,23 @@
+\begin{table}[t]\centering\small
+\caption{Accuracy on two large social datasets, added after the main results were frozen to measure how the construction behaves when graphs are large (REDDIT-BINARY: 430 vertices per graph on average) or dense (COLLAB: 2457 edges per graph on average). Neither carries node attributes, so both lie outside the regime the method targets and we do not fold them into the aggregate counts of Section~\ref{sec:results}. An empty cell is a kernel that exceeded the wall-clock cap; we report the cap rather than a number obtained under different conditions. REDDIT-BINARY is the isomorphism-deduplicated release, the only one reachable to us, and is therefore not comparable to published numbers on the original release.}
+\label{tab:scale}
+\begin{tabular}{lrr}\toprule
+Method & COLLAB (original) & REDDIT-BINARY (clean) \\\midrule
+Majority class & 52.0 & 50.1 \\
+Graph-size vector & 69.5 & 85.8 \\
+Degree histogram & 71.1 & 76.4 \\
+Mean node feature & 71.1 & 76.4 \\
+Vertex histogram & 52.0 & 65.9 \\
+WL ($h{=}1$) & 76.3 & 73.2 \\
+WL ($h{=}3$) & \underline{77.7} & 72.6 \\
+WL ($h{=}5$) & 77.6 & 71.6 \\
+WL-OA ($h{=}3$) & -- & \underline{88.9} \\
+Shortest path & 58.6 & 88.5 \\
+Graphlet sampling & 68.2 & 77.4 \\
+Neighbourhood hash & 66.1 & 82.1 \\
+Weighted aggregate (published setting) & 52.0 & 50.1 \\
+Weighted aggregate (tuned grid) & 68.1 & 71.3 \\
+\textbf{SEEDS} & 76.2 & 89.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[t]\centering\small
+\caption{Every entry missing from Table~\ref{tab:scale}, and why. Statuses are recorded by the experiment driver, not written by hand. An out-of-memory result is a statement about a specific implementation on a machine with a fixed memory budget, not about the method: the Weisfeiler--Lehman family admits far leaner implementations than the one we ran, and we make no claim about those.}
+\label{tab:scalestatus}
+\begin{tabular}{llp{5.2cm}}\toprule
+Dataset & Method & Status \\\midrule
+COLLAB & NSPD & failed \\
+COLLAB & WL-OA ($h{=}3$) & wall-clock cap exceeded (3600\,s cap) \\
+COLLAB & WWL & pair count beyond budget \\
+COLLAB & GCN & no status recorded -- verify \\
+COLLAB & GIN & no status recorded -- verify \\
+COLLAB & GraphSAGE & no status recorded -- verify \\
+COLLAB & GAT & no status recorded -- verify \\
+REDDIT-BINARY & NSPD & failed \\
+REDDIT-BINARY & WWL & pair count beyond budget \\
+REDDIT-BINARY & GCN & no status recorded -- verify \\
+REDDIT-BINARY & GIN & no status recorded -- verify \\
+REDDIT-BINARY & GraphSAGE & no status recorded -- verify \\
+REDDIT-BINARY & GAT & no status recorded -- verify \\
+\bottomrule
+\end{tabular}
+\end{table}

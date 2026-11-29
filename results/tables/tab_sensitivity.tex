@@ -1,0 +1,30 @@
+\begin{table}[t]\centering\small
+\caption{One-factor-at-a-time sensitivity of SEEDS. Each row is a single fixed configuration evaluated on the same outer folds, with the full block library and no inner selection over configurations; the reference cell (marked $\dagger$) is $\Rad=\{1,2\}$, $Q=4$, $\kappa=60$, all three channels. These numbers are diagnostic: they were produced after the main results were frozen and are not used to select the operating point reported in Table~\ref{tab:main}.}
+\label{tab:sensitivity}
+\begin{tabular}{llrrr}\toprule
+Factor & Value & MUTAG & MSRC\_21C & ENZYMES \\\midrule
+Ball radii $\Rad$ & $\{1\}$ & 87.6 & 85.5 & 65.8 \\
+ & $\{1,2\}$$^\dagger$ & 87.4 & 86.2 & 65.4 \\
+ & $\{1,2,3\}$ & 87.1 & 86.2 & 65.9 \\
+ & $\{1,2,3,4\}$ & 86.9 & 86.5 & 66.3 \\
+\midrule
+Number of strata $Q$ & 2 & 88.3 & 86.6 & 65.3 \\
+ & 3 & 89.4 & 86.3 & 66.4 \\
+ & 4$^\dagger$ & 87.4 & 86.2 & 65.4 \\
+ & 5 & 89.6 & 87.9 & 65.2 \\
+ & 6 & 88.7 & 86.9 & 64.3 \\
+ & 8 & 88.3 & 86.3 & 64.7 \\
+\midrule
+Region cap $\kappa$ & 20 & 87.4 & 86.3 & 65.7 \\
+ & 40 & 87.4 & 86.2 & 65.4 \\
+ & 60$^\dagger$ & 87.4 & 86.2 & 65.4 \\
+ & 100 & 87.4 & 86.2 & 65.4 \\
+\midrule
+Entropy channels $\Chan$ & vN only & 87.3 & 86.4 & 64.0 \\
+ & R\'enyi-2 only & 87.3 & 84.9 & 64.8 \\
+ & degree only & 88.7 & 85.7 & 65.9 \\
+ & vN + R\'enyi-2 & 87.3 & 85.2 & 65.3 \\
+ & all three$^\dagger$ & 87.4 & 86.2 & 65.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

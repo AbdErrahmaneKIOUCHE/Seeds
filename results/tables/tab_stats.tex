@@ -1,0 +1,16 @@
+\begin{table}[t]\centering\small
+\caption{Paired comparison of SEEDS against the tuned weighted-aggregate reference on the shared outer folds. $\Delta$ is the mean accuracy difference in points with the Nadeau--Bengio variance-corrected interval; $p$ is a paired sign-flip permutation test; the last column applies Holm correction across datasets.}
+\label{tab:stats}
+\begin{tabular}{lrrrc}\toprule
+Dataset & $\Delta$ & \multicolumn{1}{c}{NB interval} & $p$ & Holm $<0.05$ \\
+\midrule
+ENZYMES & $+19.78$ & $[+14.51, +25.05]$ & 0.000 & yes \\
+MSRC\_21C & $+4.63$ & $[+0.01, +9.25]$ & 0.000 & yes \\
+MUTAG & $+4.59$ & $[-0.94, +10.12]$ & 0.001 & yes \\
+PROTEINS\_full & $+2.34$ & $[-0.45, +5.13]$ & 0.031 & no \\
+IMDB-BINARY & $+1.80$ & $[-1.12, +4.72]$ & 0.015 & no \\
+IMDB-MULTI & $+1.00$ & $[-1.20, +3.20]$ & 0.197 & no \\
+AIDS & $+0.10$ & $[-0.23, +0.43]$ & 1.000 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
