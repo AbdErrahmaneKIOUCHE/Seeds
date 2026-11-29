@@ -25,7 +25,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "results" / "raw"
-MACROS = ROOT / "paper" / "generated" / "macros_seeds.tex"
+#: same location rule as make_seeds_tables.py (the manuscript is not distributed)
+GEN = (ROOT / "paper" / "generated" if (ROOT / "paper" / "main.tex").exists()
+       else ROOT / "results" / "tables")
+MACROS = GEN / "macros_seeds.tex"
 PDF = ROOT / "paper" / "main.pdf"
 
 # macro suffix -> method key, and macro prefix -> (dataset, version)
@@ -89,7 +92,7 @@ def main() -> int:
         except (FileNotFoundError, subprocess.TimeoutExpired):
             print("  pdftotext unavailable; PDF placeholder check skipped")
     else:
-        print("  paper/main.pdf not built; placeholder check skipped")
+        print("  paper/main.pdf not available; placeholder check skipped")
 
     # --- 3. neural results declare a matched protocol ------------------------
     gnn = sorted(RAW.glob("*GNN*.json"))
@@ -124,7 +127,8 @@ def main() -> int:
     if problems:
         print(f"{len(problems)} problem(s) found.")
         return 1
-    print("All checks passed: every number in the paper is backed by a result file.")
+    print("All checks passed: every number in the generated tables and macros is backed "
+          "by a result file.")
     return 0
 
 

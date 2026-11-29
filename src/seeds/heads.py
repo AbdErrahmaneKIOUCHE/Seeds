@@ -19,8 +19,9 @@ Writing ``ahat_i = a_i / ||a_i||`` and
 step 4 is exactly ``Sim(G,H) = <phi(G), phi(H)>`` because
 ``cos(a_i,a_j) = <ahat_i, ahat_j>`` and the double sum factorises.  Consequently
 step 5 is ``K(G,H) = exp(-||phi(G) - phi(H)||^2 / gamma^2)``: a Gaussian RBF
-kernel on an explicit ``D``-dimensional embedding.  See ``reports/heads_audit.md``
-(Proposition 1) and :func:`heads_embeddings`.  Both the naive ``O(M^2)`` pairwise
+kernel on an explicit ``D``-dimensional embedding (Proposition 1; see also the
+standalone HEADS repository, https://github.com/AbdErrahmaneKIOUCHE/HEADS) and
+:func:`heads_embeddings`.  Both the naive ``O(M^2)`` pairwise
 form (:func:`heads_similarity_pairwise`) and the ``O(D)`` embedding form are
 implemented; ``tests/test_heads.py`` asserts they agree to machine precision.
 """

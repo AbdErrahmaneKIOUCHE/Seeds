@@ -19,6 +19,25 @@ from typing import Any, Iterator
 import numpy as np
 
 LOGGER_NAME = "seeds"
+ROOT = Path(__file__).resolve().parents[2]
+
+#: Method-name prefixes of unpublished work by the same authors.  Their result
+#: files are never aggregated or tabulated: the comparisons of this repository
+#: are against published methods only.
+UNPUBLISHED_METHOD_PREFIXES = ("mascot", "hawk", "amet")
+
+
+def grakel_python() -> str:
+    """Interpreter of the separate GraKeL environment (GraKeL needs NumPy 1.x).
+
+    ``$GRAKEL_PYTHON`` if set, else ``.venv-grakel`` created by
+    ``reproduce/00_setup.sh``, else ``/opt/grakel-env`` (the machine of the study).
+    """
+    env = os.environ.get("GRAKEL_PYTHON")
+    if env:
+        return env
+    local = ROOT / ".venv-grakel" / "bin" / "python"
+    return str(local) if local.exists() else "/opt/grakel-env/bin/python"
 
 
 def get_logger(name: str = LOGGER_NAME) -> logging.Logger:
@@ -29,7 +48,7 @@ def get_logger(name: str = LOGGER_NAME) -> logging.Logger:
             logging.Formatter("%(asctime)s | %(levelname)-7s | %(name)s | %(message)s")
         )
         logger.addHandler(h)
-        logger.setLevel(os.environ.get("AMET_LOGLEVEL", "INFO"))
+        logger.setLevel(os.environ.get("SEEDS_LOGLEVEL", os.environ.get("AMET_LOGLEVEL", "INFO")))
     return logger
 
 
@@ -131,7 +150,7 @@ def environment_report() -> dict[str, Any]:
             info[f"version_{mod}"] = "absent"
     try:
         out = subprocess.run(
-            ["/opt/grakel-env/bin/python", "-c", "import grakel;print(grakel.__version__)"],
+            [grakel_python(), "-c", "import grakel;print(grakel.__version__)"],
             capture_output=True, text=True, timeout=60,
         )
         info["version_grakel"] = out.stdout.strip() or "absent"

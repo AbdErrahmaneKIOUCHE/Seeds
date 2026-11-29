@@ -4,8 +4,7 @@ Every graph is stored as an :class:`AttrGraph`.  Two on-disk formats are read:
 the original TU Dortmund plain-text format and the single-file ``pytorch_DGCNN``
 format (see ``scripts/download_data.py`` for provenance and checksums).
 
-Feature policy (fixed **before** any result was inspected, see
-``configs/datasets.yaml``):
+Feature policy (fixed **before** any result was inspected, see :data:`REGISTRY`):
 
 ``labels``
     Discrete node labels one-hot encoded.  The encoding vocabulary is the set of

@@ -285,7 +285,7 @@ def main() -> int:
 
     # (hidden, lr) grid, selected on the inner validation split.  Reduced to a
     # single setting under the 2-core compute budget; the reduction is recorded in
-    # the result file and in configs/compute_budget.yaml.
+    # the result file (see budget_for() in scripts/run_experiments.py).
     if args.single_config:
         grid = [(64, 1e-3, 3)]
     elif args.preset == "fair":

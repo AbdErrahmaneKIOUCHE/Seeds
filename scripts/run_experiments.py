@@ -43,12 +43,12 @@ from seeds.kernels import (  # noqa: E402
 )
 from seeds.psd import psd_report  # noqa: E402
 from seeds.splits import make_splits  # noqa: E402
-from seeds.utils import (atomic_write_json, environment_report, get_logger,
-                        set_seed, stable_hash)  # noqa: E402
+from seeds.utils import (atomic_write_json, environment_report, get_logger,  # noqa: E402
+                         grakel_python, set_seed, stable_hash)
 
 LOG = get_logger("run")
 RAW = ROOT / "results" / "raw"
-GRAKEL_PY = "/opt/grakel-env/bin/python"
+GRAKEL_PY = grakel_python()
 
 GRAKEL_KERNELS = ["WL-1", "WL-2", "WL-3", "WL-5", "WL-OA-3", "SP", "GS", "NH", "NSPD", "VH"]
 
@@ -114,7 +114,7 @@ SEEDS_SENS = _seeds_sens_grid()
 
 
 # --------------------------------------------------------------------------- #
-# compute-budget rule (documented in configs/compute_budget.yaml)
+# compute-budget rule
 # --------------------------------------------------------------------------- #
 #: Above this many graphs the inner-CV cost of an SVM on a dense precomputed
 #: kernel dominates.  The reduction is applied *identically to every method* on a
@@ -259,10 +259,6 @@ def get_heads_scores(dataset, version, graphs, feats, T, r, sampler="diversity_s
     return cached("heads_scores", key, compute)
 
 
-
-
-
-
 # --------------------------------------------------------------------------- #
 # method runners
 # --------------------------------------------------------------------------- #
@@ -358,8 +354,6 @@ def run_heads_constant_weights(dataset, version, graphs, feats, y, plan, max_rep
                      max_repeats=max_repeats)
 
 
-
-
 def get_seeds_profiles(dataset, version, graphs, cfg: SeedsConfig):
     """Node entropy profiles, cached on the fields that actually determine them.
 
@@ -406,7 +400,7 @@ def run_seeds(dataset, version, graphs, feats, y, plan, max_repeats,
     if subsets is None:
         keep = budget.get("seeds_subsets")
         subsets = SEEDS_SUBSETS if keep is None else SEEDS_SUBSETS[:keep]
-    
+
     builders = {}
     for rad in budget.get("seeds_radii", SEEDS_GRID["radii"]):
         for q in SEEDS_GRID["n_strata"]:
@@ -479,22 +473,6 @@ def run_seeds_sens(dataset, version, graphs, feats, y, plan, max_repeats,
                                        gamma="median"))}
     return nested_cv(tag, dataset, version, y, plan, builders,
                      c_grid=budget["c_grid"], max_repeats=max_repeats)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 def run_wwl(dataset, version, graphs, feats, y, plan, max_repeats, depth=2):

@@ -1,6 +1,7 @@
 """Compute classical graph-kernel Gram matrices with GraKeL.
 
-Executed with the interpreter of the isolated ``/opt/grakel-env`` virtualenv,
+Executed with the interpreter of the separate GraKeL virtualenv (``.venv-grakel``,
+or ``$GRAKEL_PYTHON``; see :func:`seeds.utils.grakel_python`),
 because the GraKeL wheel is compiled against NumPy 1.x while the main
 environment runs NumPy 2.x.  The script reads a small ``.npz`` bundle describing
 the dataset (written by ``scripts/export_for_grakel.py``) and writes one ``.npy``
@@ -13,8 +14,8 @@ every training fold.  For WL-style kernels this makes the colour vocabulary
 transductive.  This is the protocol used by essentially the whole graph-kernel
 literature (including the HEADS paper), it uses no label information, and it can
 only *help* the baselines, so the comparison stays conservative with respect to
-our own leak-free methods.  ``scripts/run_ablations.py`` quantifies the size of
-this effect for WL on one dataset.
+our own leak-free methods (``tests/test_no_leakage.py`` checks that the WL
+vocabulary can be restricted to the training graphs).
 """
 
 from __future__ import annotations

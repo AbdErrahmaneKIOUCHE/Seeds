@@ -1,7 +1,6 @@
 """Collect every ``results/raw/*.json`` into tidy tables and run the statistics.
 
-Outputs (all machine-readable, all consumed by ``make_tables.py`` /
-``make_figures.py``):
+Outputs (all machine-readable):
 
 * ``results/processed/results_long.csv``   one row per (method, dataset, fold)
 * ``results/processed/results_summary.csv`` one row per (method, dataset)
@@ -24,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from seeds.statistics import compare, friedman, holm  # noqa: E402
-from seeds.utils import atomic_write_json  # noqa: E402
+from seeds.utils import UNPUBLISHED_METHOD_PREFIXES, atomic_write_json  # noqa: E402
 
 RAW = ROOT / "results" / "raw"
 OUT = ROOT / "results" / "processed"
@@ -71,6 +70,8 @@ def load_all() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
             continue
         s = d["summary"]
         ds, ver, method = s["dataset"], s["version"], s["method"]
+        if method.startswith(UNPUBLISHED_METHOD_PREFIXES):
+            continue  # unpublished methods are never aggregated (see make_seeds_tables.py)
         summ_rows.append({**s, "family": FAMILY.get(method, "GNN" if method.startswith("GNN") else "other"),
                           "protocol_note": (d.get("info") or {}).get("protocol_note", "")})
         for f in d["folds"]:
@@ -203,19 +204,22 @@ def main() -> int:
     # ---------------- reproduction table ---------------------------------- #
     rep_rows = []
     name_map = {"PROTEINS_full": "PROTEINS"}
-    for ds in summ.dataset.unique():
+    # One row per (dataset, release): the original and the deduplicated releases
+    # of a dataset are different benchmarks and must not overwrite each other.
+    for ds, ver in sorted(set(zip(summ.dataset, summ.version)),
+                          key=lambda dv: (dv[1] != "original", dv[0])):
         key = name_map.get(ds, ds)
         if key not in PUBLISHED_HEADS:
             continue
         pub, pub_sd = PUBLISHED_HEADS[key]
         for method in ("heads", "heads_paper", "heads_paper_scaleconv"):
-            r = summ[(summ.dataset == ds) & (summ.method == method)]
+            r = summ[(summ.dataset == ds) & (summ.version == ver) & (summ.method == method)]
             if r.empty:
                 continue
             meas = 100 * float(r.accuracy_mean.iloc[0])
             meas_sd = 100 * float(r.accuracy_std.iloc[0])
             rep_rows.append({
-                "dataset": ds, "published_dataset_name": key, "variant": method,
+                "dataset": ds, "version": ver, "published_dataset_name": key, "variant": method,
                 "published_accuracy": pub, "published_pm": pub_sd,
                 "measured_accuracy": round(meas, 2), "measured_fold_std": round(meas_sd, 2),
                 "difference": round(meas - pub, 2),

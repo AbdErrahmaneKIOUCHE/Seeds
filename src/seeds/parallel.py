@@ -28,7 +28,7 @@ from .seeds import SeedsConfig, seeds_profiles
 
 
 def n_workers() -> int:
-    """Worker count: ``AMET_WORKERS`` if set, else the visible CPU count."""
+    """Worker count: ``SEEDS_WORKERS`` if set, else the visible CPU count."""
     cpus = os.cpu_count() or 1
     requested = int(os.environ.get("SEEDS_WORKERS", os.environ.get("AMET_WORKERS", "0"))) or cpus
     return max(1, min(requested, cpus))

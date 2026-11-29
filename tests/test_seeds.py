@@ -468,15 +468,15 @@ def test_parallel_profiles_match_serial_exactly():
 
     cfg = SeedsConfig()
     serial = seeds_profiles(graphs, cfg)
-    old = os.environ.get("AMET_WORKERS")
-    os.environ["AMET_WORKERS"] = "2"
+    old = os.environ.get("SEEDS_WORKERS")
+    os.environ["SEEDS_WORKERS"] = "2"
     try:
         par = profiles_parallel(graphs, cfg)
     finally:
         if old is None:
-            os.environ.pop("AMET_WORKERS", None)
+            os.environ.pop("SEEDS_WORKERS", None)
         else:
-            os.environ["AMET_WORKERS"] = old
+            os.environ["SEEDS_WORKERS"] = old
 
     assert len(par) == len(serial)
     for a, b in zip(serial, par):
@@ -502,16 +502,16 @@ def test_parallel_wwl_distances_match_serial_exactly():
     # otherwise the test silently compares the serial path with itself
     embs = [rng.normal(size=(int(rng.integers(4, 12)), 3)) for _ in range(80)]
     from seeds.parallel import n_workers  # noqa: F401
-    old = os.environ.get("AMET_WORKERS")
+    old = os.environ.get("SEEDS_WORKERS")
     try:
-        os.environ["AMET_WORKERS"] = "1"
+        os.environ["SEEDS_WORKERS"] = "1"
         serial = wwl_distances(embs)
-        os.environ["AMET_WORKERS"] = "3"
+        os.environ["SEEDS_WORKERS"] = "3"
         assert len(embs) * (len(embs) - 1) // 2 >= 2000, "parallel path not exercised"
         par = wwl_distances(embs)
     finally:
         if old is None:
-            os.environ.pop("AMET_WORKERS", None)
+            os.environ.pop("SEEDS_WORKERS", None)
         else:
-            os.environ["AMET_WORKERS"] = old
+            os.environ["SEEDS_WORKERS"] = old
     assert np.allclose(serial, par, atol=0, rtol=0), np.abs(serial - par).max()

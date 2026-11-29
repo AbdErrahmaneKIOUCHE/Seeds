@@ -1,7 +1,8 @@
 """Tables and macros for the SEEDS manuscript.
 
-Reads ``results/raw/*.json`` and writes LaTeX into ``paper/generated/``
-plus a plain-text mirror in ``reports/seeds_results.md``.
+Reads ``results/raw/*.json`` and writes the LaTeX tables and macros into
+``results/tables/`` (``paper/generated/`` when the manuscript sources are
+present) plus a Markdown mirror in ``results/tables/seeds_results.md``.
 
 Three rules are enforced here rather than left to the prose:
 
@@ -26,9 +27,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from seeds.utils import UNPUBLISHED_METHOD_PREFIXES  # noqa: E402
+
 RAW = ROOT / "results" / "raw"
-GEN = ROOT / "paper" / "generated"
-REPORTS = ROOT / "reports"
+#: The manuscript sources are not distributed with the code; without them the
+#: LaTeX goes next to the Markdown mirror.
+TABLES = ROOT / "results" / "tables"
+GEN = ROOT / "paper" / "generated" if (ROOT / "paper" / "main.tex").exists() else TABLES
+REPORTS = TABLES
 
 DATASETS = ["MUTAG", "ENZYMES", "MSRC_21C", "PROTEINS_full", "AIDS",
             "IMDB-BINARY", "IMDB-MULTI"]
@@ -46,11 +52,10 @@ SCALE_DATASETS = [("COLLAB", "original"), ("REDDIT-BINARY", "clean")]
 #: The comparison table admits only methods with a citation and a DOI.  These
 #: prefixes belong to unpublished work by the same authors, developed alongside
 #: this paper but not part of it; including them would turn a comparison against
-#: the literature into a comparison against ourselves.  The guard is kept in this
-#: release even though those methods ship nowhere in it, so that the rule stays
-#: visible and any future addition under these names is refused rather than
-#: silently tabulated.
-EXCLUDED_PREFIXES = ("mascot", "hawk", "amet")
+#: the literature into a comparison against ourselves.  Their code is not part of
+#: this repository; any result file under these names is refused rather than
+#: tabulated (the same guard applies in ``aggregate_results.py``).
+EXCLUDED_PREFIXES = UNPUBLISHED_METHOD_PREFIXES
 
 CONTROLS = [
     ("majority", "Majority class"),
@@ -233,7 +238,8 @@ def table_stats() -> str:
     rows = []
     with src.open() as fh:
         for r in csv.DictReader(fh):
-            if r["dataset"] not in main:
+            # the deduplicated ("clean") releases carry the same dataset names
+            if r["dataset"] not in main or r.get("version") != "original":
                 continue
             if {r["method_a"], r["method_b"]} != {"seeds", "heads"}:
                 continue
@@ -1106,8 +1112,8 @@ def main() -> int:
                                           + collab_timing_macros() + scale_headtohead_macros()
                                           + scale_accuracy_macros())
     (REPORTS / "seeds_results.md").write_text(markdown())
-    print("wrote paper/generated/{tab_main,tab_ablation,tab_stats,tab_rivals}.tex")
-    print("wrote paper/generated/macros_seeds.tex and reports/seeds_results.md")
+    print(f"wrote the LaTeX tables and macros_seeds.tex to {GEN.relative_to(ROOT)}/")
+    print(f"wrote {(REPORTS / 'seeds_results.md').relative_to(ROOT)}")
     return 0
 
 

@@ -95,7 +95,7 @@ def von_neumann_entropy(
     """True von Neumann entropy of ``rho = L / tr(L)`` (``0 log 0 = 0``).
 
     With ``r`` given, only the ``r`` largest eigenvalues of ``rho`` are summed --
-    the truncation whose error we measure in ``scripts/run_ablations.py``.
+    a truncation whose effect is measured rather than assumed negligible.
     """
     ev = spectrum(adj, "sym" if matrix == "sym" else "comb")
     if ev.size == 0:
