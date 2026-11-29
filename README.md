@@ -1,10 +1,12 @@
 # SEEDS — Entropy-Stratified Explicit Feature Maps for Attributed Graph Classification
 
-Code, data pipeline, raw results and manuscript source for *SEEDS:
-Entropy-Stratified Explicit Feature Maps for Attributed Graph
-Classification*.
+[![CI](https://github.com/AbdErrahmaneKIOUCHE/Seeds/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdErrahmaneKIOUCHE/Seeds/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-
+Code, data pipeline and raw results for *SEEDS: Entropy-Stratified Explicit
+Feature Maps for Attributed Graph Classification*. The weighted-aggregate
+reference method, HEADS, is also available as a standalone package:
+[AbdErrahmaneKIOUCHE/HEADS](https://github.com/AbdErrahmaneKIOUCHE/HEADS).
 
 ---
 
@@ -14,16 +16,19 @@ A graph is represented by pooling its node attributes **inside strata defined by
 a local structural score**, rather than by a single weighted aggregate over all
 vertices. Three ingredients:
 
-- **Canonical multi-scale neighbourhoods.** Balls `B_h(v)` of increasing radius,
+- **Canonical multi-scale neighbourhoods.** Balls $`B_h(v)`$ of increasing radius $h$,
   with a back-off rule that reduces the radius when a ball exceeds a cost cap.
-  Balls are canonical — `B_h(π(v)) = π(B_h(v))` — unlike size-capped samplers,
-  which must break ties and so depend on the vertex numbering.
-- **A multi-channel entropy profile.** The von Neumann entropy of the density
-  matrix `ρ = L/tr(L)`, the Rényi-2 entropy (closed form, no eigendecomposition),
-  and the Shannon entropy of the local degree distribution.
+  Balls are canonical, $`B_h(\pi(v)) = \pi(B_h(v))`$ for every permutation $\pi$,
+  unlike size-capped samplers, which must break ties and so depend on the vertex
+  numbering.
+- **A multi-channel entropy profile.** The von Neumann entropy
+  $`-\mathrm{tr}(\rho \log \rho)`$ of the density matrix $`\rho = L / \mathrm{tr}(L)`$,
+  the Rényi-2 entropy $`-\log \mathrm{tr}(\rho^2)`$ (closed form, no
+  eigendecomposition), and the Shannon entropy of the local degree distribution.
 - **Entropy-stratified pooling.** Vertices are partitioned by within-graph
   quantiles of the profile and attributes are pooled inside each stratum, giving
-  `Q × D` coordinates that escape the rank-`D` ceiling of a single aggregate.
+  $`Q \times D`$ coordinates ($Q$ strata, $D$ attribute dimensions) that escape the
+  rank ceiling $D$ of a single aggregate.
 
 The map is explicit and finite-dimensional, so the induced kernel is positive
 semidefinite with no spectral correction, and every feature is a sum, mean or
@@ -60,7 +65,10 @@ Accuracy (%), mean over the same nested cross-validation folds for every method.
 | **SEEDS** | **88.3** | **64.9** | **86.1** | **77.5** | **99.7** | **73.2** | **51.3** |
 
 Average rank over 21 methods × 7 datasets: **SEEDS 2.29**, WWL 5.93, WL-OA 6.00.
-Friedman χ² = 76.83, Iman–Davenport *F* = 7.30, *p* < 10⁻⁴.
+Friedman $`\chi^2 = 76.83`$, Iman–Davenport $F = 7.30$, $`p < 10^{-4}`$.
+Every table (ablations, sensitivity, cost, scale study, paired tests) is in
+[`results/tables/seeds_results.md`](results/tables/seeds_results.md), regenerated
+from the result files by the fast path below.
 
 ### What we do not claim
 
@@ -82,7 +90,8 @@ Please read this section before the one above.
   subset ends above the selected configuration on 6 of 7 datasets. We keep the
   selected configuration as the headline because it is what was pre-registered;
   promoting the fixed variant after seeing test scores would be post-hoc
-  selection. See the ablation in `paper/sections/07_results.tex`.
+  selection. See the block ablation in
+  [`results/tables/seeds_results.md`](results/tables/seeds_results.md).
 - **One dataset is not a regime.** Exactly one benchmark here has rich continuous
   attributes, and it is the one we lose. That is the main limitation of the work.
 
@@ -102,10 +111,14 @@ bash reproduce/00_setup.sh
 bash reproduce/01_tables_from_published_results.sh
 ```
 
-This trains nothing. It regenerates every table and macro from
-`results/raw/*.json`, recompiles the PDF, and runs
-`scripts/verify_paper_numbers.py`, which fails loudly if any printed number
-disagrees with its result file.
+This trains nothing. It aggregates `results/raw/*.json` into
+`results/processed/`, regenerates every LaTeX table and macro in
+`results/tables/` (with a Markdown mirror, `seeds_results.md`), and runs
+`scripts/verify_paper_numbers.py`, which fails loudly if any generated number
+disagrees with its result file. The manuscript sources are not distributed; when
+they are present in `paper/`, the tables go to `paper/generated/` and the PDF is
+rebuilt. Without the setup script, `pip install -e ".[dev]"` is enough for this
+path.
 
 ### Full path — recompute everything (days)
 
@@ -114,7 +127,17 @@ SEEDS_WORKERS=12 SEEDS_MEMORY_GB=64 bash reproduce/02_rerun_from_scratch.sh
 bash reproduce/03_gnn_baselines.sh     # needs a CUDA GPU
 ```
 
-Results already present are skipped; delete a file to recompute it.
+Results already present are skipped; delete a file to recompute it. The
+synthetic diagnostics (`SYN-*`) are generated by `scripts/make_synthetic.py`.
+
+| variable | default | meaning |
+| --- | --- | --- |
+| `SEEDS_WORKERS` | CPU count | worker processes for the descriptors |
+| `SEEDS_MEMORY_GB` | 7 | memory budget recorded with each baseline status |
+| `SEEDS_WWL_MAX_PAIRS` | 1 000 000 | above this many graph pairs, WWL is recorded as not run |
+| `GRAKEL_PYTHON` | `.venv-grakel/bin/python` | interpreter of the GraKeL environment |
+| `GRAKEL_TIMEOUT_SECONDS` | 3600 | wall-clock cap per GraKeL kernel |
+| `SEEDS_LOGLEVEL` | `INFO` | logging level |
 
 ### Classical kernel baselines
 
@@ -122,7 +145,8 @@ GraKeL ships a compiled extension built against NumPy 1.x, while the rest of the
 code runs on NumPy 2.x, so the two cannot share an interpreter.
 `reproduce/00_setup.sh` creates a second virtual environment, `.venv-grakel`,
 pinned to `numpy<2`, and `scripts/run_grakel_baselines.py` is executed with that
-interpreter as a subprocess. Nothing else in the repository depends on it: if
+interpreter as a subprocess (another interpreter can be given with
+`GRAKEL_PYTHON`). Nothing else in the repository depends on it: if
 you only want to rebuild the paper from the committed results, the main
 environment is enough.
 
@@ -174,11 +198,13 @@ src/seeds/            the method and the evaluation machinery
   evaluation.py       nested_cv, fold bookkeeping
   parallel.py         worker processes (bit-identical to serial)
   statistics.py       permutation tests, Nadeau–Bengio, Holm
-scripts/              experiment driver, baselines, table generation, verifier
+  heads.py            the weighted-aggregate reference (HEADS)
+scripts/              experiment driver, baselines, table generation, verifier,
+                      synthetic diagnostics (make_synthetic.py)
 tests/                pytest suite, including invariance and no-leakage tests
 results/raw/          one JSON per (dataset, method) — the source of every number
 results/processed/    fold indices, paired tests, property measurements
-paper/                LaTeX source, generated tables, compiled PDF
+results/tables/       LaTeX tables, macros and their Markdown mirror (generated)
 reproduce/            the entrypoints described above
 ```
 
@@ -186,7 +212,7 @@ reproduce/            the entrypoints described above
 ## Data
 
 `scripts/download_data.py` fetches the TU Dortmund datasets from public mirrors
-and records a SHA-256 for every file in `data/MANIFEST.json`. Raw data is not
+and records a SHA-256 for every file in `data/raw/MANIFEST.json`. Raw data is not
 committed (COLLAB alone is 84 MB).
 
 Two provenance notes that affect comparability:
@@ -203,7 +229,9 @@ Two provenance notes that affect comparability:
 
 See `CITATION.cff`. The weighted-aggregate reference method is HEADS
 (Kiouche, Seba & Ourdjini, *Pattern Recognition Letters* 191:89–95, 2025,
-doi:10.1016/j.patrec.2025.02.031).
+[doi:10.1016/j.patrec.2025.02.031](https://doi.org/10.1016/j.patrec.2025.02.031));
+its standalone implementation is
+[AbdErrahmaneKIOUCHE/HEADS](https://github.com/AbdErrahmaneKIOUCHE/HEADS).
 
 ## Licence
 
